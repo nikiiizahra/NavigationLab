@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
@@ -47,6 +48,7 @@ fun HomeScreen(
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenFavorites: () -> Unit,
+    onOpenLocation: () -> Unit,
     onRetry: () -> Unit,
     onRefresh: () -> Unit,
     onSearchQueryChange: (String) -> Unit
@@ -90,7 +92,7 @@ fun HomeScreen(
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "Praktikum 09 · Room & DataStore",
+                        text = "Praktikum 10 · Location Services",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
                     )
@@ -177,6 +179,12 @@ fun HomeScreen(
                 fontWeight = FontWeight.SemiBold
             )
 
+            MenuCard(
+                icon = Icons.Default.LocationOn,
+                title = "Lokasi Saya",
+                subtitle = "Ambil lokasi perangkat saat ini",
+                onClick = onOpenLocation
+            )
             MenuCard(
                 icon = Icons.Default.Star,
                 title = "Mahasiswa Favorit",

@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.navigationlab.Routes
 import com.example.navigationlab.data.local.DatabaseProvider
+import com.example.navigationlab.data.location.FusedLocationRepository
 import com.example.navigationlab.data.preferences.UserPreferencesRepository
 import com.example.navigationlab.data.remote.RetrofitClient
 import com.example.navigationlab.data.remote.StudentRemoteDataSource
@@ -22,10 +23,12 @@ import com.example.navigationlab.data.repository.FavoriteRepository
 import com.example.navigationlab.ui.detail.DetailViewModel
 import com.example.navigationlab.ui.favorites.FavoritesViewModel
 import com.example.navigationlab.ui.home.HomeViewModel
+import com.example.navigationlab.ui.location.LocationViewModel
 import com.example.navigationlab.ui.screen.AboutScreen
 import com.example.navigationlab.ui.screen.DetailScreen
 import com.example.navigationlab.ui.screen.FavoritesScreen
 import com.example.navigationlab.ui.screen.HomeScreen
+import com.example.navigationlab.ui.screen.LocationScreen
 import com.example.navigationlab.ui.screen.ProfileScreen
 
 @Composable
@@ -67,6 +70,7 @@ fun NavigationLabApp() {
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 onOpenFavorites = { navController.navigate(Routes.FAVORITES) },
+                onOpenLocation = { navController.navigate(Routes.LOCATION) },
                 onRetry = homeViewModel::loadStudents,
                 onRefresh = homeViewModel::refresh,
                 onSearchQueryChange = homeViewModel::onSearchQueryChange
@@ -108,6 +112,22 @@ fun NavigationLabApp() {
                 uiState = favoritesUiState,
                 onOpenDetail = { id -> navController.navigate(Routes.detail(id)) },
                 onToggleSort = favoritesViewModel::toggleSort,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.LOCATION) {
+            val locationRepository = remember { FusedLocationRepository(context.applicationContext) }
+            val locationViewModel: LocationViewModel = viewModel(
+                factory = LocationViewModel.factory(locationRepository)
+            )
+            val locationUiState by locationViewModel.uiState.collectAsStateWithLifecycle()
+
+            LocationScreen(
+                uiState = locationUiState,
+                onAccessChanged = locationViewModel::onAccessChanged,
+                onPermissionResult = locationViewModel::onPermissionResult,
+                onRefresh = locationViewModel::refreshLocation,
                 onBack = { navController.popBackStack() }
             )
         }
